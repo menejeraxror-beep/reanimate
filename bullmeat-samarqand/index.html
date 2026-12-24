@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samarqand: Yangi yil reklamasi</title>
+<meta name="claude:search" content="Go'sht do'konlari uchun reklama rejasi: uchta do'konni suratga olish ssenariysi, Yangi yil oldidan bir oylik target reklama uchun asosiy video ssenariysi, Meta reklama sozlamalari, kalendar va reja chizmalari karuseli. Varaqlanadigan slaydlar, nusxa olinadigan reklama matnlari, to'q qizil va krem ranglarda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#6b1119;--deep:#170c0d;--cream:#f2e4cc;--paper:#fbf6ee;--ink:#1d1214;--muted:#6d5a52;--gold:#b9842c;--line:#e6d7c0;--serif:"DM Serif Display",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--paper:#170c0d;--ink:#f2e4cc;--muted:#cbb79a;--line:#3a2a26;--gold:#d6a54e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#170c0d;--ink:#f2e4cc;--muted:#cbb79a;--line:#3a2a26;--gold:#d6a54e}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+html{scroll-padding-top:72px}
+.ph{background:#f6e27a;color:#3a2a00;padding:0 5px;border-radius:4px;font-weight:600;white-space:nowrap}
+
+.hero{background:var(--red);color:var(--cream);padding:clamp(40px,7vw,72px) 0 clamp(32px,5vw,48px)}
+.hero h1{font-size:clamp(36px,6vw,56px);margin-bottom:14px}
+.hero p{margin:0;max-width:40em;color:#ead8bb;font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.sum div{background:rgba(0,0,0,.2);border-radius:18px;padding:14px 16px}
+.sum b{display:block;font-family:var(--serif);font-size:36px;line-height:1;color:#e8b860;font-weight:400}
+.sum span{font-size:14px;color:#ead8bb}
+.links{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.links .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+
+section{padding:clamp(40px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:42em}
+
+/* carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
+.slide{flex:0 0 min(440px,86vw);aspect-ratio:4/5;scroll-snap-align:center;background:var(--deep);color:var(--cream);border-radius:24px;padding:26px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.slide .no{font-size:13px;color:#cbb79a;margin-bottom:10px}
+.slide h3{font-size:30px;margin-bottom:14px}
+.slide .grow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide.red{background:var(--red)}
+.slide.cream{background:var(--cream);color:var(--red)}.slide.cream .no{color:#8a6a55}
+.carnav{display:flex;gap:8px;align-items:center}
+.carnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:var(--cream);font-size:22px;cursor:pointer}
+.carnav span{color:var(--muted);font-size:15px}
+.flow{display:grid;gap:8px}
+.flow div{background:rgba(242,228,204,.08);border-radius:14px;padding:10px 14px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.flow div small{color:#e8b860;font-weight:800}
+.flow i{font-style:normal;text-align:center;color:#e8b860;line-height:.6}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shots div{background:rgba(242,228,204,.08);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
+.shots b{display:block;font-size:15px;color:#e8b860}
+.tl{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:6px 0}
+.tl div{display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--deep)}
+.legend{display:grid;gap:6px;font-size:15px}
+.legend p{margin:0}.legend b{color:#e8b860}
+.tree{display:grid;gap:8px;justify-items:center;text-align:center;font-size:15px}
+.tree .n{background:rgba(242,228,204,.1);border-radius:12px;padding:8px 12px;font-weight:600;width:100%}
+.tree .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+.tree .row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tree .n.g{background:#e8b860;color:var(--deep)}
+.bars{display:grid;gap:10px;font-size:15px}
+.bar{background:rgba(242,228,204,.1);border-radius:8px;height:30px;position:relative;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;background:#e8b860;border-radius:8px}
+.bar em{position:absolute;right:10px;top:4px;font-style:normal;font-weight:800;color:var(--cream);font-size:14px}
+.cam svg{width:100%;height:auto}
+.check{display:grid;gap:7px;font-size:15px;margin:0;padding:0;list-style:none}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:4px;border:2px solid currentColor;opacity:.6}
+
+/* content */
+.card{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.card h3{font-size:clamp(24px,3vw,30px);margin-bottom:4px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--gold);margin-bottom:12px}
+.say{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:14px 0}
+:root[data-theme=dark] .say{border-color:var(--gold)}
+.say p{margin:0 0 8px}
+.say p:last-child{margin:0}
+.who{font-weight:800;color:var(--muted);font-size:14px;display:block}
+.kadr{display:grid;gap:6px;padding:0;margin:12px 0 0;list-style:none;counter-reset:k}
+.kadr li{counter-increment:k;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:16px}
+.kadr li::before{content:counter(k);font-weight:800;color:var(--gold)}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.hooks div{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:16px;padding:14px}
+.hooks b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--gold);display:block;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.copyable{position:relative;background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:16px;padding:16px 16px 60px;margin-bottom:12px;white-space:pre-line}
+.copyable button{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:var(--cream);font:800 14px var(--sans);cursor:pointer}
+.weeks{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--line) 40%,transparent)}
+.wk b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--gold);line-height:1.1}
+.wk p{margin:0}
+.todo{columns:2;column-gap:28px;padding-left:20px}
+.todo li{margin-bottom:8px;break-inside:avoid}
+.note{font-size:15px;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:700px){
+  .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hooks{grid-template-columns:minmax(0,1fr)}
+  .wk{grid-template-columns:minmax(0,1fr);gap:4px}
+  .todo{columns:1}
+  .slide{padding:22px}.slide h3{font-size:26px}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Samarqand: 3 do'kon, 4 video, 1 oy target</h1>
+    <p>Bir kunda uchala do'konni suratga olamiz. Har do'kondan bitta Reels va hammasini birlashtirgan bitta asosiy reklama video chiqadi. 18-dekabrdan 17-yanvargacha target yoqiladi. Asosiy auditoriya: Samarqanddagi restoran, kafe, to'yxona va oshxonalar.</p>
+    <div class="sum">
+      <div><b>3</b><span>do'kon suratga olinadi</span></div>
+      <div><b>4</b><span>video: 3 Reels + 1 reklama</span></div>
+      <div><b>3</b><span>xil boshlanish (hook) sinovdan o'tadi</span></div>
+      <div><b>31</b><span>kun target: 18.12 – 17.01</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="links" aria-label="Bo'limlar"><div class="wrap">
+  <a href="#chizma">Chizmalar</a><a href="#syomka">Syomka</a><a href="#dokonlar">3 do'kon ssenariysi</a><a href="#asosiy">Asosiy video</a><a href="#target">Target</a><a href="#kalendar">Kalendar</a><a href="#toldirish">To'ldirish kerak</a>
+</div></nav>
+
+<section id="chizma">
+  <div class="wrap">
+    <h2>Reja chizmalarda</h2>
+    <p class="lead">Barmoq bilan suring yoki strelkalarni bosing. 11 ta slayd: butun ish boshidan oxirigacha.</p>
+    <div class="car" id="car" tabindex="0" aria-label="Reja slaydlari">
+
+      <div class="slide red"><div class="no"></div><h3>Yangi yil reklamasi bir qarashda</h3>
+        <div class="grow"><div class="flow">
+          <div>3 do'konni suratga olish <small>1 kun</small></div><i>↓</i>
+          <div>Montaj: 3 Reels + 1 reklama <small>2–3 kun</small></div><i>↓</i>
+          <div>Target: 3 hook sinovi <small>18–24.12</small></div><i>↓</i>
+          <div>Eng yaxshisiga pul <small>25.12 – 17.01</small></div><i>↓</i>
+          <div>Direct va qo'ng'iroqlar → buyurtma <small>har kuni</small></div>
+        </div></div></div>
+
+      <div class="slide"><div class="no"></div><h3>Har do'konda 8 ta kadr</h3>
+        <div class="grow"><div class="shots">
+          <div><b>Fasad</b>kunduzi va kechqurun, yozuv yonib turganda</div>
+          <div><b>Kirish</b>eshikdan ichkariga sekin yurib</div>
+          <div><b>Vitrina</b>chapdan o'ngga sekin surilib</div>
+          <div><b>Makro</b>go'sht yaqindan, tolasi ko'rinsin</div>
+          <div><b>Kesish</b>qo'lqopda, pichoq va taxta</div>
+          <div><b>Tarozi</b>raqam ko'rinsin: 20+ kg</div>
+          <div><b>Xodim</b>kameraga qarab salom beradi</div>
+          <div><b>Topshirish</b>qutini mijozga uzatish</div>
+        </div></div></div>
+
+      <div class="slide"><div class="no"></div><h3>Kamera qayerda turadi</h3>
+        <div class="grow cam">
+          <svg viewBox="0 0 400 300" role="img" aria-label="To'rtta kamera holati: tepadan, ko'z balandligida, pastdan, yaqindan">
+            <rect x="40" y="200" width="320" height="22" rx="4" fill="#6b1119"/><rect x="60" y="182" width="90" height="18" rx="6" fill="#b52a33"/><rect x="170" y="184" width="70" height="16" rx="6" fill="#9a1d27"/><rect x="255" y="180" width="85" height="20" rx="6" fill="#b52a33"/>
+            <g fill="#e8b860" font-family="Manrope" font-size="14" font-weight="800">
+              <rect x="88" y="40" width="30" height="20" rx="4"/><path d="M103 62 L103 168" stroke="#e8b860" stroke-dasharray="4 5"/><text x="60" y="30" fill="#f2e4cc">1 · Tepadan</text>
+              <rect x="10" y="150" width="30" height="20" rx="4"/><path d="M42 160 L160 190" stroke="#e8b860" stroke-dasharray="4 5"/><text x="2" y="140" fill="#f2e4cc">2 · Ko'z balandligi</text>
+              <rect x="190" y="255" width="30" height="20" rx="4"/><path d="M205 252 L205 205" stroke="#e8b860" stroke-dasharray="4 5"/><text x="150" y="292" fill="#f2e4cc">3 · Pastdan (fasad uchun)</text>
+              <rect x="320" y="120" width="30" height="20" rx="4"/><path d="M322 140 L300 176" stroke="#e8b860" stroke-dasharray="4 5"/><text x="262" y="108" fill="#f2e4cc">4 · Makro</text>
+            </g>
+          </svg>
+          <div class="legend"><p><b>1</b> Vitrina va kesish. <b>2</b> Odam gapirganda. <b>3</b> Fasad katta va kuchli ko'rinadi. <b>4</b> Go'sht tolasi, yog'i.</p></div>
+        </div></div>
+
+      <div class="slide red"><div class="no"></div><h3>Syomka qoidalari</h3>
+        <div class="grow"><ul class="check">
+          <li>Telefon tik holatda, 4K, 30 kadr</li>
+          <li>Linzani artib oling, chiroqlar yoniq</li>
+          <li>Har kadr kamida 5 soniya, kamera sekin yuradi</li>
+          <li>Ertalab, yangi go'sht kelganda suratga oling</li>
+          <li>Xodimlar toza fartuk va qo'lqopda</li>
+          <li>Musiqasiz yozing, ovoz montajda qo'shiladi</li>
+          <li>Gapiradigan joylarni 2–3 marta yozing</li>
+          <li>Mijoz yoki oshpazni olishdan oldin ruxsat so'rang</li>
+        </ul></div></div>
+
+      <div class="slide"><div class="no"></div><h3>Asosiy video: 30 soniya</h3>
+        <div class="grow">
+          <div class="tl"><div style="flex:3;background:#e8b860">Hook</div><div style="flex:12;background:#d9b98c">Dalil</div><div style="flex:9;background:#c79a62">Taklif</div><div style="flex:6;background:#f2e4cc">Chaqiriq</div></div>
+          <div class="legend">
+            <p><b>0–3 s</b> To'xtatadigan savol. Shu yerda odam qoladi yoki o'tib ketadi.</p>
+            <p><b>3–15 s</b> 3 do'kon, vitrina, kesish: o'zimizni ko'rsatamiz.</p>
+            <p><b>15–24 s</b> 20 kg dan chegirma, 200 kg dan yetkazib berish.</p>
+            <p><b>24–30 s</b> "Qo'ng'iroq qiling yoki Direct'ga yozing" + manzillar.</p>
+          </div>
+        </div></div>
+
+      <div class="slide"><div class="no"></div><h3>3 xil boshlanish, bitta video</h3>
+        <div class="grow legend">
+          <p><b>A</b> "Restoran egalari, 31-dekabr kuni go'sht tugab qolsa nima qilasiz?"</p>
+          <p><b>B</b> "Yangi yil banketlariga go'shtni hozirdan kelishib qo'ying."</p>
+          <p><b>C</b> "Go'shtni qayerdan oldingiz?" — "Bull Meat'dan."</p>
+          <p style="margin-top:8px">Video bir xil, faqat birinchi 3 soniya boshqacha. Targetda uchalasi yoqiladi, 3–4 kundan keyin eng arzon xabar olib kelganini qoldiramiz.</p>
+        </div></div>
+
+      <div class="slide red"><div class="no"></div><h3>Target qanday tuziladi</h3>
+        <div class="grow tree">
+          <div class="n g">Kampaniya: Samarqand Yangi yil · maqsad: Xabarlar</div><i>↓</i>
+          <div class="row"><div class="n">Butun Samarqand<br><small>asosiy video</small></div><div class="n">Har do'kon atrofi<br><small>o'sha do'kon Reels'i</small></div></div><i>↓</i>
+          <div class="row r3"><div class="n">Hook A</div><div class="n">Hook B</div><div class="n">Hook C</div></div>
+        </div></div>
+
+      <div class="slide"><div class="no"></div><h3>Pul qanday bo'linadi</h3>
+        <div class="grow bars">
+          <p style="margin:0">1-hafta: uchala hookga teng</p>
+          <div class="bar"><span style="width:33%"></span><em>A 33%</em></div>
+          <div class="bar"><span style="width:33%"></span><em>B 33%</em></div>
+          <div class="bar"><span style="width:34%"></span><em>C 34%</em></div>
+          <p style="margin:8px 0 0">2-haftadan: g'olibga ko'proq</p>
+          <div class="bar"><span style="width:70%"></span><em>G'olib 70%</em></div>
+          <div class="bar"><span style="width:30%"></span><em>Do'kon Reels'lari 30%</em></div>
+          <p class="note" style="color:#cbb79a;margin:6px 0 0">Umumiy summa sizning qaroringiz. Foizlar o'zgarmaydi.</p>
+        </div></div>
+
+      <div class="slide cream"><div class="no"></div><h3>31 kun: 4 bosqich</h3>
+        <div class="grow bars">
+          <p style="margin:0"><b>18–24.12</b> Sinov: 3 hook teng pul</p>
+          <p style="margin:0"><b>25–31.12</b> Bayram cho'qqisi: g'olib hookka ko'proq pul</p>
+          <p style="margin:0"><b>1–7.01</b> Bayram kunlari: kam pul yoki pauza</p>
+          <p style="margin:0"><b>8–17.01</b> Yangi matn: "Yanvardan doimiy yetkazib beruvchi kerakmi?"</p>
+        </div></div>
+
+      <div class="slide"><div class="no"></div><h3>Har kuni 3 ta raqamga qarang</h3>
+        <div class="grow flow">
+          <div>1. Direct'ga nechta xabar keldi <small>Ads Manager</small></div>
+          <div>2. Bitta xabar necha so'mga tushdi <small>Ads Manager</small></div>
+          <div>3. Nechtasi haqiqiy buyurtma bo'ldi <small>daftar / bot</small></div>
+          <p class="legend" style="margin:6px 0 0">Uchinchisi eng muhimi. Xodimlar har bir qo'ng'iroqda "Bizni qayerdan topdingiz?" deb so'rasin.</p>
+        </div></div>
+
+      <div class="slide red"><div class="no"></div><h3>Syomkadan oldin tayyorlang</h3>
+        <div class="grow"><ul class="check">
+          <li>3 do'konning manzili va lokatsiyasi</li>
+          <li>Samarqand do'konlari telefoni</li>
+          <li>Logotip fayli (montaj uchun)</li>
+          <li>Gapiradigan odam: siz yoki do'kon mudiri</li>
+          <li>Bitta tanish restoran oshpazi (C hook uchun)</li>
+          <li>Oylik target byudjeti</li>
+          <li>Yangi yil chegirmasi bormi? Bo'lmasa narx haqida gapirmaymiz</li>
+        </ul></div></div>
+
+    </div>
+    <div class="carnav"><button id="prev" aria-label="Oldingi slayd">←</button><button id="next" aria-label="Keyingi slayd">→</button><span id="pos">1 / 11</span></div>
+  </div>
+</section>
+
+<section id="syomka">
+  <div class="wrap">
+    <h2>Syomka kuni</h2>
+    <p class="lead">Uchala do'konni bitta kunda olish mumkin: ertalab 1-do'kon, tushda 2-do'kon, kechqurun 3-do'kon (fasad chiroqlari yonib turganda). Har do'konda 1,5–2 soat yetadi.</p>
+    <div class="card">
+      <h3>Har bir do'konda olinadigan kadrlar</h3>
+      <ul class="kadr">
+        <li>Fasad: pastdan, telefonni yerga yaqin tutib. Kechqurun yozuv yonib turganda ham bir marta.</li>
+        <li>Kirish: eshikdan ichkariga sekin yurib kiriladi (bitta uzun kadr).</li>
+        <li>Vitrina: chapdan o'ngga sekin surilib, butun vitrina.</li>
+        <li>Makro: go'sht yaqindan. Tolasi va yog'i ko'rinsin, telefon 15–20 sm uzoqlikda.</li>
+        <li>Kesish: qo'lqopdagi qo'l, pichoq, taxta. Tepadan va yondan.</li>
+        <li>Tarozi: go'sht qo'yiladi, raqam 20 dan oshadi (ekranda o'qilsin).</li>
+        <li>Xodim: kameraga qarab "Assalomu alaykum, Bull Meat'ga xush kelibsiz" deydi.</li>
+        <li>Topshirish: qadoqlangan go'shtni mijozga yoki mashinaga uzatish.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dokonlar">
+  <div class="wrap">
+    <h2>3 do'kon uchun 3 ssenariy</h2>
+    <p class="lead">Uchala video bir xil bo'lmasin: har biri boshqa savolga javob beradi. Matn faqat aytiladigan gap. Kadrlar yuqoridagi ro'yxatdan olinadi.</p>
+
+    <div class="card">
+      <h3>1-do'kon: "Banketga go'sht yetadimi?"</h3>
+      <span class="tag">Gapiradi: do'kon mudiri yoki siz · 25 soniya · <span class="ph">1-do'kon manzili</span></span>
+      <div class="say">
+        <p>Samarqanddagi restoran va to'yxona egalari, Yangi yil banketlariga go'sht yetadimi?</p>
+        <p>Bull Meat'ning Samarqandda uchta do'koni bor. Mana birinchisi, <span class="ph">manzil</span>.</p>
+        <p>Sovutgichlarni o'zingiz ko'ring.</p>
+        <p>20 kilodan ortiq olsangiz, chegirma qilamiz. 200 kilodan ortig'ini oshxonangizga o'zimiz olib boramiz.</p>
+        <p>Banket kunini kutmang, buyurtmani oldindan kelishib qo'ying. Qo'ng'iroq qiling: <span class="ph">telefon</span>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2-do'kon: "Import go'sht qayerdan keladi?"</h3>
+      <span class="tag">Gapiradi: siz, kameraga qarab · 30 soniya · <span class="ph">2-do'kon manzili</span></span>
+      <div class="say">
+        <p>Import go'sht qayerdan keladi va hujjati bormi? Bu savolni bizdan ko'p so'rashadi.</p>
+        <p>Javob beraman. Go'shtimiz Hindiston, Pokiston, Belarus, Mo'g'uliston va Qozog'istondan keladi.</p>
+        <p>Har bir partiyaning hujjatlari bor. Do'konga kelib, o'z ko'zingiz bilan ko'rishingiz mumkin.</p>
+        <p>Bull Meat Samarqandda uchta do'konda. Bu ikkinchisi, <span class="ph">manzil</span>.</p>
+        <p>Hujjatlarni ko'rmoqchi bo'lsangiz, izohga "HUJJAT" deb yozing.</p>
+      </div>
+      <p class="note">Bu videoda hujjatni kameraga ko'rsatish kerak. Qaysi hujjat ekanini (halol sertifikati, veterinariya hujjati) aniqlab bering, matnga aynan o'sha nomni yozamiz.</p>
+    </div>
+
+    <div class="card">
+      <h3>3-do'kon: "Go'shtni qayerdan oldingiz?"</h3>
+      <span class="tag">Gapiradi: tanish oshpaz va siz · 30 soniya · <span class="ph">3-do'kon manzili</span></span>
+      <div class="say">
+        <p><span class="who">Mehmon</span>Oshingiz zo'r chiqibdi. Go'shtni qayerdan oldingiz?</p>
+        <p><span class="who">Oshpaz</span>Bull Meat'dan.</p>
+        <p><span class="who">Mehmon</span>Samarqandda ham bormi?</p>
+        <p><span class="who">Oshpaz</span>Uchta do'koni bor. Men <span class="ph">3-do'kon</span>dan olaman.</p>
+        <p><span class="who">Siz</span>Nega aynan Bull Meat? Uchta sabab. Birinchisi: import go'sht, hujjatlari bilan. Ikkinchisi: ulgurji, 20 kilodan chegirma. Uchinchisi: 200 kilodan ortig'ini oshxonangizgacha olib boramiz.</p>
+        <p><span class="who">Siz</span>Qo'ng'iroq qiling: <span class="ph">telefon</span>.</p>
+      </div>
+      <p class="note">Boshi restoran zalida, oshpaz bilan suratga olinadi. Oxiri do'konda. Oshpaz va restorandan oldindan ruxsat oling.</p>
+    </div>
+  </div>
+</section>
+
+<section id="asosiy">
+  <div class="wrap">
+    <h2>Target uchun asosiy video</h2>
+    <p class="lead">30 soniya, uchala do'kon bitta videoda. Boshlanishi 3 xil yoziladi, qolgani bir xil. Montajda gapning o'zi katta subtitr bo'lib chiqadi.</p>
+    <div class="hooks">
+      <div><b>A</b>Restoran egalari, 31-dekabr kuni go'sht tugab qolsa nima qilasiz?</div>
+      <div><b>B</b>Yangi yil banketlariga go'shtni hozirdan kelishib qo'ying.</div>
+      <div><b>C</b>— Go'shtni qayerdan oldingiz?<br>— Bull Meat'dan.</div>
+    </div>
+    <div class="card">
+      <h3>Aytiladigan matn (hookdan keyin)</h3>
+      <div class="say">
+        <p>Dekabr oxirida restoran va to'yxonalarda buyurtma ko'payadi. Go'shtni oxirgi kunga qoldirmang.</p>
+        <p>Bull Meat Samarqandda uchta do'konda: <span class="ph">1-manzil</span>, <span class="ph">2-manzil</span> va <span class="ph">3-manzil</span>.</p>
+        <p>Import go'sht, hujjatlari bilan.</p>
+        <p>20 kilodan ortiq buyurtmaga chegirma.</p>
+        <p>200 kilodan ortig'ini oshxonangizga o'zimiz olib boramiz.</p>
+        <p>Yangi yil buyurtmangizni hozirdan kelishib qo'ying. Qo'ng'iroq qiling yoki Direct'ga yozing.</p>
+      </div>
+      <h3 style="margin-top:22px">Kadrlar tartibi</h3>
+      <ul class="kadr">
+        <li>Hook: siz do'kon eshigi oldida, kechqurun, yozuv orqada yonib turibdi (A va B). C uchun 3-do'kon videosidagi restoran sahnasi.</li>
+        <li>Uchala do'kon fasadi ketma-ket, har biri 1 soniya, ustida manzil yozuvi.</li>
+        <li>Vitrina bo'ylab sekin surilish.</li>
+        <li>Makro: go'sht tolasi, keyin kesish.</li>
+        <li>Hujjatni qo'lda ko'rsatish (2-do'kondan).</li>
+        <li>Tarozi: raqam 20 dan oshadi.</li>
+        <li>Mashinaga qutilar yuklanadi, restoran eshigida topshiriladi.</li>
+        <li>Oxirgi kadr: logotip, telefon va 3 manzil.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="target">
+  <div class="wrap">
+    <h2>Target sozlamalari</h2>
+    <p class="lead">Meta Ads Manager (Instagram + Facebook). Instagram'dagi "Reklama" tugmasidan emas, Ads Manager'dan yoqing: u yerda 3 hookni solishtirish mumkin.</p>
+    <table class="stack">
+      <thead><tr><th>Sozlama</th><th>Nima tanlanadi</th><th>Nega</th></tr></thead>
+      <tbody>
+        <tr><td>Maqsad</td><td>Xabarlar (Instagram Direct)</td><td>Restoran egasi avval yozib so'raydi, keyin buyurtma beradi</td></tr>
+        <tr><td>Joy</td><td>Samarqand shahri. Do'kon Reels'lari uchun har do'kon atrofi <span class="ph">3–5 km</span></td><td>Faqat yetkazib bera oladigan hudud</td></tr>
+        <tr><td>Yosh</td><td>23–55, erkak va ayol</td><td>Restoran egasi, oshpaz, xarid mas'uli</td></tr>
+        <tr><td>Qiziqishlar</td><td>Qo'shmang (keng auditoriya)</td><td>Hook "Restoran egalari…" deb o'zi saralaydi. 1-haftadan keyin tekshiramiz</td></tr>
+        <tr><td>Joylashuv</td><td>Faqat Reels va Stories</td><td>Video tik, shu joylarga mos</td></tr>
+        <tr><td>Byudjet</td><td><span class="ph">kunlik summa</span>, kampaniya darajasida</td><td>Meta pulni yaxshi ishlagan reklamaga o'zi ko'proq beradi</td></tr>
+        <tr><td>Muddat</td><td>18.12.2026 – 17.01.2027</td><td>Bayramdan oldin va keyingi doimiy hamkorlik</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:28px;margin:32px 0 12px">Reklama matnlari (nusxa oling)</h3>
+    <div class="copyable" id="t1">Restoran, kafe va to'yxona egalari 🎄
+Yangi yil banketlariga go'shtni hozirdan kelishib qo'ying.
+
+☑ Samarqandda 3 ta do'kon
+☑ 20 kg dan ortig'iga chegirma
+☑ 200 kg dan ortig'ini oshxonangizgacha olib boramiz
+
+Direct'ga yozing yoki qo'ng'iroq qiling.<button data-c="t1">Nusxalash</button></div>
+    <div class="copyable" id="t2">31-dekabr kuni go'sht tugab qolmasin.
+Bull Meat: import go'sht, hujjatlari bilan. Samarqandda 3 ta do'kon.
+
+Ulgurji buyurtma uchun Direct'ga "NARX" deb yozing.<button data-c="t2">Nusxalash</button></div>
+    <div class="copyable" id="t3">"Go'shtni qayerdan oldingiz?" — "Bull Meat'dan."
+Samarqanddagi oshpazlar shunday javob bersin 😉
+20 kg dan chegirma, 200 kg dan yetkazib berish.
+Manzillar va narx uchun Direct'ga yozing.<button data-c="t3">Nusxalash</button></div>
+    <p class="note">Sarlavha (headline): "Restoranlar uchun go'sht · Samarqand". Tugma: "Xabar yuborish".</p>
+  </div>
+</section>
+
+<section id="kalendar">
+  <div class="wrap">
+    <h2>31 kunlik kalendar</h2>
+    <div class="weeks">
+      <div class="wk"><b>17–18.12</b><p>Syomka kuni. Kechqurun montaj boshlanadi.</p></div>
+      <div class="wk"><b>19–20.12</b><p>4 video tayyor. Do'kon Reels'lari Instagram'ga oddiy post bo'lib chiqadi, asosiy video targetga qo'yiladi.</p></div>
+      <div class="wk"><b>20–24.12</b><p>Sinov: A, B, C hooklarga teng pul. Har kuni xabarlar soni va 1 xabar narxini yozib boring. 23-dekabrda eng arzonini tanlaymiz.</p></div>
+      <div class="wk"><b>25–31.12</b><p>Bayram cho'qqisi: g'olib hookka 70%, do'kon Reels'lariga 30%. Direct'ga 15 daqiqada javob berilsin.</p></div>
+      <div class="wk"><b>1–7.01</b><p>Bayram kunlari: ish jadvaliga qarab pulni kamaytiring yoki pauza qiling.</p></div>
+      <div class="wk"><b>8–17.01</b><p>Yangi matn: "Yanvardan doimiy yetkazib beruvchi kerakmi?" Yangi yilda yozgan restoranlarga qayta murojaat.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Syomka 17–18-dekabrda bo'lmasa, sanalarni shunga surib qo'ying. Asosiysi: sinov bayramdan kamida 5 kun oldin boshlansin.</p>
+  </div>
+</section>
+
+<section id="toldirish">
+  <div class="wrap">
+    <h2>To'ldirish kerak</h2>
+    <p class="lead">Sariq belgilangan joylar shulardan keyin to'ladi. Javob yozsangiz, ssenariyni yangilab beraman.</p>
+    <ol class="todo">
+      <li>3 ta do'konning nomi va aniq manzili</li>
+      <li>Samarqand do'konlarining telefoni (+998 99 226 55 55 mi yoki boshqa raqam?)</li>
+      <li>Samarqandda ham 200 kg dan yetkazib berasizmi?</li>
+      <li>Hujjat turi: halol sertifikati, veterinariya hujjati yoki boshqasi</li>
+      <li>Oylik target byudjeti</li>
+      <li>Yangi yil chegirmasi bormi? Bo'lmasa, videoda narx haqida gapirmaymiz</li>
+      <li>Samarqand do'konlari oilalarga ham sotadimi? Sotsa, "Yangi yil dasturxoni" uchun alohida video kerak</li>
+      <li>Bayram kunlari (1–7 yanvar) ish jadvali</li>
+      <li>3-video uchun rozi bo'lgan oshpaz va restoran</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+{
+  const car = document.getElementById('car'), slides = [...car.children], pos = document.getElementById('pos');
+  let i = 0;
+  const show = n => { i = Math.max(0, Math.min(slides.length - 1, n)); slides[i].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); };
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); } });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { i = slides.indexOf(en.target); pos.textContent = `${i + 1} / ${slides.length}`; } }), { root: car, threshold: .6 });
+  slides.forEach(s => io.observe(s));
+  pos.textContent = `1 / ${slides.length}`;
+  slides.forEach((s, k) => { s.querySelector('.no').textContent = `${k + 1} / ${slides.length}`; });
+
+  document.querySelectorAll('.copyable button').forEach(b => b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.c), txt = [...el.childNodes].filter(n => n !== b).map(n => n.textContent).join('').trim();
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Nusxalandi ✓'; } catch { b.textContent = 'Matnni qo\'lda belgilang'; }
+    setTimeout(() => { b.textContent = 'Nusxalash'; }, 2200);
+  }));
+}
+</script>
+</body>
+</html>

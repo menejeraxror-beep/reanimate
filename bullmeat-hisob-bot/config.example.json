@@ -1,0 +1,17 @@
+{
+  "owner_bot_token": "RAHBAR_BOTI_TOKENINI_SHU_YERGA_QO'YING",
+  "filial_bot_token": "FILIAL_BOTI_TOKENINI_SHU_YERGA_QO'YING",
+  "owner_pin": "RAHBAR_PAROLI",
+  "db_path": "data/hisob.db",
+  "eslatma_soati": "23:30",
+  "branches": [
+    {
+      "name": "Chorsu filiali",
+      "pin": "481203"
+    },
+    {
+      "name": "Markaz filiali",
+      "pin": "593017"
+    }
+  ]
+}

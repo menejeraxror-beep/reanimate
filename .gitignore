@@ -1,0 +1,23 @@
+# Secrets: never commit
+bullmeat-parollar.md
+**/bullmeat-parollar.md
+bullmeat-hisob-bot/config.json
+bullmeat-instagram/sozlama.env
+*.env
+.env*
+**/data/token.json
+
+# Packaged builds (may bundle secrets) and installed packages
+*.zip
+*.skill
+node_modules/
+__pycache__/
+.pytest_cache/
+.reanimate/
+
+# Intermediate renders (re-creatable)
+bullmeat-reels-2kun/work/*.mp4
+bullmeat-reels-2kun/work/*.mov
+bullmeat-reels-2kun/work/*-preview.png
+bullmeat-reels-2kun/hyper/fr_*/
+bullmeat-reels-2kun/hyper/out.mp4

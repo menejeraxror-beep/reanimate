@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: I; src: url(fonts/Inter.ttf); font-weight: 100 900; }
+html,body{margin:0;background:#000}
+.stage{position:relative;width:720px;height:1280px;overflow:hidden;background:#000}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden;animation:v 1ms linear calc(var(--t)*1ms) forwards, h 1ms linear calc(var(--e)*1ms) forwards}
+@keyframes v{to{visibility:visible}} @keyframes h{to{visibility:hidden}}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s img.bg{inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(30px) brightness(.6)}
+.s img.ct{object-fit:contain}
+.kb{position:absolute;inset:0;animation:var(--k) calc((var(--e) - var(--t))*1ms) linear calc(var(--t)*1ms) both}
+@keyframes zin{from{scale:1}to{scale:1.08}} @keyframes slow{from{scale:1.02}to{scale:1.22}}
+.cap{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:210px;max-width:620px;background:#fff;color:#111;border-radius:12px;padding:12px 20px;
+ font:600 31px/1.25 I,sans-serif;text-align:center;letter-spacing:-.3px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cap b{font-weight:800}
+.end{position:absolute;inset:0;background:#000;opacity:0;animation:f 600ms linear 16400ms both}
+@keyframes f{to{opacity:1}}
+</style></head><body><div class="stage">
+ <div class="s" style="--t:0;--e:2200"><img class="bg" src="img/stol.jpg"><div class="kb" style="--t:0;--e:2200;--k:zin"><img class="ct" src="img/stol.jpg"></div></div>
+ <div class="s" style="--t:2200;--e:4200"><div class="kb" style="--t:2200;--e:4200;--k:zin"><img src="img/tickets.jpg"></div></div>
+ <div class="s" style="--t:0;--e:4200"><div class="cap">Bir oy oldin do'stlar bilan safarga chiqishni rejalashtirdik</div></div>
+ <div class="s" style="--t:4200;--e:17000"><div class="kb" style="--t:4200;--e:17000;--k:slow;transform-origin:50% 20%"><img src="img/yolgiz.jpg" style="object-position:50% 40%"></div>
+   <div class="cap" style="top:70px">Reysga 3,5 soat qolganda:<br><b>"Jigarlar, men bormayman. Dadam qo'ymaydi"</b></div></div>
+ <div class="end"></div>
+</div><script>window.VERA_DURATION=17000;window.VERA_SFX=[];window.VERA_CAMERA=[];</script></body></html>

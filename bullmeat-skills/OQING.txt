@@ -1,0 +1,25 @@
+BULL MEAT SKILL'LARI: claude.ai, telefon va Desktop ilovasi uchun
+
+Bu papkada 29 ta zip bor. Har bir zip bitta skill.
+
+QANDAY YUKLASH (kompyuterda, brauzerda):
+1. claude.ai sahifasini oching.
+2. Chap pastdagi ismingiz -> Settings (Sozlamalar) -> Capabilities -> Skills.
+3. "Upload skill" ni bosing va bitta zip faylni tanlang.
+4. Har bir zip uchun 3-qadamni takrorlang.
+   ZIP NI OCHMANG, o'zini yuklang.
+
+Bir marta yuklasangiz, telefon va Desktop ilovasida ham o'zi ishlaydi (bitta akkaunt).
+
+AVVAL SHU 5 TASINI YUKLANG (eng kerakli):
+  biznes-playbook.zip       - Bull Meat ish tizimi (eskisi bo'lsa, almashtiring)
+  product-marketing.zip     - Bull Meat marketing konteksti
+  antialgorithm.zip         - zerikarli bo'lmagan g'oya, nom, slogan
+  social.zip                - Instagram, Telegram postlar
+  copywriting.zip           - reklama matnlari
+
+Qolganlari kerak bo'lganda yuklanadi.
+
+OG'IR SKILL'LAR (faqat kompyuterdagi Claude Code'da to'liq ishlaydi,
+Node.js va boshqa dasturlar kerak):
+  visualize.zip, cartoon-3d-short.zip, captions.zip, sprite-stacking.zip

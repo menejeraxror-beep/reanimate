@@ -1,0 +1,8 @@
+file 'seg00.mov'
+file 'seg01.mov'
+file 'seg02.mov'
+file 'seg03.mov'
+file 'seg04.mov'
+file 'seg05.mov'
+file 'seg06.mov'
+file 'seg07.mov'

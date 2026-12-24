@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bull Meat 3D do'kon</title>
+<meta name="claude:search" content="Go'sht do'konining 3D virtual sayohati: tashqaridan yorug' yozuvli fasad, ichkarida go'sht vitrinasi, osilgan tana go'shtlari va buyurtma stoli. Mahsulotni bosib, kilogrammni tanlab, Telegram orqali buyurtma matnini tayyorlash mumkin. Virtual showroom, interaktiv 3D do'kon, to'q qizil va krem ranglarda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#6b1119;--deep:#170c0d;--cream:#f2e4cc;--muted:#d8c6a8;--gold:#d6a54e;--serif:"DM Serif Display",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d1220;color:var(--cream);font:16px/1.5 var(--sans);overflow:hidden}
+a{color:inherit}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px clamp(14px,3vw,28px);pointer-events:none;z-index:3}
+.top>*{pointer-events:auto}
+.brand{font-weight:800;font-size:17px;background:rgba(23,12,13,.72);padding:10px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+.brand span{font-weight:400;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:800 16px var(--sans);text-decoration:none;cursor:pointer;background:var(--cream);color:var(--red)}
+.btn.dark{background:rgba(23,12,13,.78);color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(242,228,204,.35);backdrop-filter:blur(6px)}
+.btn.on{background:var(--gold);color:var(--deep);box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top .tel{color:var(--cream);font-weight:800;text-decoration:none;background:rgba(23,12,13,.72);padding:12px 16px;border-radius:999px;margin-right:8px;white-space:nowrap}
+
+.intro{position:fixed;left:0;right:0;bottom:clamp(24px,7vh,72px);text-align:center;z-index:3;padding:0 16px;transition:opacity .6s,transform .6s cubic-bezier(.16,1,.3,1)}
+.intro h1{font:400 clamp(34px,5vw,60px)/1.05 var(--serif);margin:0 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.intro p{margin:0 auto 20px;color:var(--muted);max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.intro .btn{min-height:56px;padding:0 30px;font-size:18px}
+.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+
+.nav{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:16px;display:flex;gap:8px;z-index:3;max-width:calc(100% - 24px);overflow-x:auto;padding:4px;scrollbar-width:none;transition:opacity .5s}
+.nav .btn{flex:none;font-size:15px;min-height:44px;padding:0 16px}
+.chips{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:70px;display:flex;gap:6px;z-index:3;max-width:calc(100% - 24px);overflow-x:auto;padding:4px;scrollbar-width:none;transition:opacity .5s}
+.chips .btn{flex:none;min-height:40px;font-size:14px;padding:0 14px}
+.hint{position:fixed;left:50%;bottom:124px;transform:translateX(-50%);z-index:3;font-size:14px;color:var(--cream);background:rgba(23,12,13,.7);padding:6px 14px;border-radius:999px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+
+.panel{position:fixed;z-index:4;right:16px;top:76px;width:min(380px,calc(100% - 32px));background:var(--deep);border-radius:24px;padding:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(242,228,204,.1);transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1)}
+.panel.hide{transform:translateX(24px)}
+.panel h2{font:400 32px/1.05 var(--serif);margin:0 40px 6px 0}
+.panel .use{color:var(--muted);margin:0 0 14px}
+.panel .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(242,228,204,.08);color:var(--cream);font-size:22px;cursor:pointer}
+.price{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-block:1px solid rgba(242,228,204,.12);font-size:15px}
+.price a{color:var(--gold);font-weight:800}
+.kgrow{display:flex;align-items:center;gap:8px;margin:16px 0 10px}
+.kgrow label{flex:1;font-weight:600}
+.kgrow button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(242,228,204,.1);color:var(--cream);font-size:22px;cursor:pointer}
+.kgrow input{width:84px;height:44px;border-radius:12px;border:1.5px solid rgba(242,228,204,.25);background:transparent;color:var(--cream);font:800 18px var(--sans);text-align:center}
+.notes{display:grid;gap:6px;margin:0 0 16px}
+.note{font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(242,228,204,.06);color:var(--muted)}
+.note.ok{background:var(--gold);color:var(--deep);font-weight:600}
+.acts{display:grid;gap:8px}
+.small{font-size:13px;color:var(--muted);margin:12px 0 0}
+.load{position:fixed;inset:0;display:grid;place-items:center;z-index:6;background:#0d1220;transition:opacity .6s}
+.load p{font-family:var(--serif);font-size:28px}
+.fallback{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:24px;z-index:5;background:var(--red)}
+.no3d .fallback{display:grid}
+@media (max-width:700px){
+  .panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:64vh;overflow:auto;padding:18px;z-index:5}
+  .panel.hide{transform:translateY(24px)}
+  .top .tel{display:none}
+  .hint{bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){.intro,.panel,.nav,.hint,.load{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Bull Meat do'konining 3D ko'rinishi. Sichqoncha yoki barmoq bilan aylantiring, mahsulotni bosing."></div>
+
+<header class="top">
+  <div class="brand">Bull Meat <span>· Namangan</span></div>
+  <div><a class="tel" href="tel:+998992265555">+998 99 226 55 55</a><a class="btn" href="https://t.me/BullMeatt">Telegram</a></div>
+</header>
+
+<div class="intro" id="intro">
+  <h1>Bull Meat do'koniga xush kelibsiz</h1>
+  <p>Restoran, kafe va olib sotuvchilar uchun go'sht. Ichkariga kirib, vitrinadagi mahsulotlarni ko'ring.</p>
+  <button class="btn" id="enter">Ichkariga kirish</button>
+</div>
+
+<div class="hint hide" id="hint">Mahsulotni bosing · ushlab aylantiring</div>
+<div class="chips hide" id="chips" aria-label="Mahsulotlar"></div>
+<nav class="nav hide" id="nav" aria-label="Do'kon bo'ylab"></nav>
+
+<aside class="panel hide" id="panel" aria-live="polite">
+  <button class="x" id="close" aria-label="Yopish">×</button>
+  <h2 id="pname"></h2>
+  <p class="use" id="puse"></p>
+  <div class="price"><span>Narx</span><a href="https://t.me/BullMeatt">Bugungi narx Telegramda</a></div>
+  <div class="kgrow">
+    <label for="kg">Necha kg kerak?</label>
+    <button id="minus" aria-label="5 kg kamaytirish">−</button>
+    <input id="kg" type="number" inputmode="numeric" min="1" max="5000" value="20">
+    <button id="plus" aria-label="5 kg qo'shish">+</button>
+  </div>
+  <div class="notes">
+    <div class="note" id="n20">20 kg dan ortig'iga chegirma</div>
+    <div class="note" id="n200">200 kg dan ortig'ini yetkazib beramiz</div>
+  </div>
+  <div class="acts">
+    <button class="btn" id="copy">Buyurtma matnini nusxalash</button>
+    <a class="btn dark" href="https://t.me/BullMeatt">Telegramda yozish</a>
+  </div>
+  <p class="small">Matnni nusxalab, Telegramda bizga yuboring. Mahsulotlar namuna sifatida ko'rsatilgan: aniq assortimentni Telegram kanalda yoki +998 99 226 55 55 raqamida so'rang.</p>
+</aside>
+
+<div class="load" id="load"><p>Do'kon ochilmoqda…</p></div>
+<div class="fallback"><div><p style="font:400 32px var(--serif)">3D ko'rinish bu qurilmada ochilmadi</p><p>Buyurtma uchun: +998 99 226 55 55 · <a href="https://t.me/BullMeatt">Telegram @BullMeatt</a></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const fail = () => { document.documentElement.classList.add('no3d'); $('load').style.display = 'none'; };
+  if (!window.THREE) fail();
+  else (document.fonts ? document.fonts.load('80px "DM Serif Display"').catch(() => {}) : Promise.resolve()).then(() => { try { start(); } catch (e) { console.error(e); fail(); } });
+
+  function start() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = $('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(innerWidth < 700 ? 1.5 : 2, devicePixelRatio));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = .95;
+    box.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d1220);
+    const camera = new THREE.PerspectiveCamera(55, 1, .05, 120);
+
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const std = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .7 }, o));
+    const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+    const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
+
+    // ---------- textures ----------
+    const marble = (g, w, h, n = 60, base = ['#9b1c27', '#6c0d16']) => {
+      const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, base[0]); gr.addColorStop(1, base[1]);
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < n; i++) {
+        let x = rnd() * w, y = rnd() * h, a = rnd() * 7; g.beginPath(); g.moveTo(x, y);
+        for (let j = 0; j < 6; j++) { a += (rnd() - .5) * 1.4; x += Math.cos(a) * w / 22; y += Math.sin(a) * w / 22; g.lineTo(x, y); }
+        g.strokeStyle = `rgba(240,214,190,${.3 + rnd() * .5})`; g.lineWidth = 1 + rnd() * 3.5; g.lineCap = 'round'; g.stroke();
+      }
+    };
+    const meatTex = canvasTex(512, 512, (g, w, h) => marble(g, w, h));
+    const mincedTex = canvasTex(512, 512, (g, w, h) => {
+      g.fillStyle = '#8e1b25'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 2600; i++) { g.fillStyle = rnd() < .2 ? 'rgba(236,196,180,.8)' : `rgba(${150 + rnd() * 60 | 0},${20 + rnd() * 30 | 0},${30 + rnd() * 20 | 0},.9)`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1.5 + rnd() * 4, 0, 7); g.fill(); }
+    });
+    const carcassTex = canvasTex(512, 512, (g, w, h) => {
+      g.fillStyle = '#7a141d'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 46; i++) {
+        const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 70, gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, 'rgba(232,200,168,.85)'); gr.addColorStop(1, 'rgba(232,200,168,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      for (let i = 0; i < 40; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 7; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { a += (rnd() - .5); x += Math.cos(a) * 24; y += Math.sin(a) * 24; g.lineTo(x, y); } g.strokeStyle = 'rgba(150,30,40,.5)'; g.lineWidth = 2 + rnd() * 5; g.stroke(); }
+    });
+    const meatMat = std(0xffffff, { map: meatTex, roughness: .45 });
+    const boneMat = std(0xeee2cc, { roughness: .5 });
+    const fatMat = std(0xead2b2, { roughness: .5 });
+
+    // ---------- room ----------
+    const W = 16, D = 12, H = 5;
+    const floor = mesh(new THREE.PlaneGeometry(60, 60), std(0x1a1416, { roughness: .9 }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    const inner = mesh(new THREE.PlaneGeometry(W, D), std(0xe6ddd0, { roughness: .32, metalness: .05 }), 0, .01, 0);
+    inner.rotation.x = -Math.PI / 2; scene.add(inner);
+    const wallM = std(0xdcc6a6, { roughness: .85 });
+    const back = mesh(new THREE.PlaneGeometry(W, H), wallM, 0, H / 2, -D / 2); scene.add(back);
+    const left = mesh(new THREE.PlaneGeometry(D, H), wallM, -W / 2, H / 2, 0); left.rotation.y = Math.PI / 2; scene.add(left);
+    const right = mesh(new THREE.PlaneGeometry(D, H), wallM, W / 2, H / 2, 0); right.rotation.y = -Math.PI / 2; scene.add(right);
+    const ceil = mesh(new THREE.PlaneGeometry(W, D), std(0xf1e9df), 0, H, 0); ceil.rotation.x = Math.PI / 2; scene.add(ceil);
+
+    // wooden slats on the back wall
+    const slatM = std(0x9c6b43, { roughness: .6 });
+    for (let x = -7.6; x <= 7.6; x += .32) if (Math.abs(x) > 3.3) scene.add(mesh(new THREE.BoxGeometry(.16, H, .12), slatM, x, H / 2, -D / 2 + .06));
+
+    // brand panel
+    const brandTex = canvasTex(1536, 640, (g, w, h) => {
+      g.fillStyle = '#6b1119'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#f2e4cc'; g.textAlign = 'center';
+      g.font = '230px "DM Serif Display", Georgia, serif'; g.fillText('Bull Meat', w / 2, 330);
+      g.font = '600 64px Manrope, sans-serif'; g.fillStyle = '#d6a54e'; g.fillText('Namangan · restoranlar uchun go\'sht', w / 2, 470);
+    });
+    const brand = mesh(new THREE.BoxGeometry(6.2, 2.6, .12), [std(0x4f0c12), std(0x4f0c12), std(0x4f0c12), std(0x4f0c12), new THREE.MeshBasicMaterial({ map: brandTex }), std(0x4f0c12)], 0, 2.9, -D / 2 + .1);
+    scene.add(brand);
+
+    // ceiling ring lights
+    const ringM = new THREE.MeshBasicMaterial({ color: 0xfff4e0 });
+    [[0, -1.6, 1.8], [0, 2.6, 1.3], [-5, 0, .9], [5, 0, .9]].forEach(([x, z, r]) => {
+      const t = mesh(new THREE.TorusGeometry(r, .035, 8, 64), ringM, x, H - .35, z); t.rotation.x = Math.PI / 2; scene.add(t);
+      const l = new THREE.PointLight(0xffe2bf, .9, 11, 1.6); l.position.set(x, H - .6, z); scene.add(l);
+    });
+    scene.add(new THREE.HemisphereLight(0xfff1dd, 0x3a2622, .55));
+    const sun = new THREE.DirectionalLight(0xfff0dc, .5); sun.position.set(-4, 8, 6); scene.add(sun);
+
+    // ---------- facade (front, z = +6) ----------
+    const facM = std(0x221a1c, { roughness: .6 });
+    scene.add(mesh(new THREE.BoxGeometry(2, H, .4), facM, -7, H / 2, D / 2));
+    scene.add(mesh(new THREE.BoxGeometry(2, H, .4), facM, 7, H / 2, D / 2));
+    scene.add(mesh(new THREE.BoxGeometry(W + .4, 1.4, .5), facM, 0, H - .7, D / 2));
+    for (const x of [-3, 0, 3]) scene.add(mesh(new THREE.BoxGeometry(.08, H - 1.4, .1), std(0x111111, { metalness: .6, roughness: .3 }), x, (H - 1.4) / 2, D / 2));
+    const glass = mesh(new THREE.PlaneGeometry(12, H - 1.4), new THREE.MeshStandardMaterial({ color: 0x9fb8c8, transparent: true, opacity: .12, roughness: .05, metalness: .2, side: THREE.DoubleSide, depthWrite: false }), 0, (H - 1.4) / 2, D / 2);
+    scene.add(glass);
+    const signTex = canvasTex(1536, 256, (g, w, h) => {
+      g.clearRect(0, 0, w, h); g.fillStyle = '#fff3e0'; g.textAlign = 'center';
+      g.shadowColor = '#ffb070'; g.shadowBlur = 30;
+      g.font = '170px "DM Serif Display", Georgia, serif'; g.fillText('Bull Meat', w / 2, 180);
+    });
+    const sign = mesh(new THREE.PlaneGeometry(6, 1), new THREE.MeshBasicMaterial({ map: signTex, transparent: true }), 0, H - .7, D / 2 + .26); scene.add(sign);
+    const carpet = mesh(new THREE.PlaneGeometry(2.2, 6), std(0x7a121c, { roughness: .95 }), 0, .02, D / 2 + 3.2); carpet.rotation.x = -Math.PI / 2; scene.add(carpet);
+    const lampL = new THREE.PointLight(0xffc890, 1.2, 9); lampL.position.set(0, 3.2, D / 2 + 1.5); scene.add(lampL);
+
+    // plants by the entrance
+    const plant = (x, z) => {
+      const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(.32, .26, .6, 24), std(0xe9e1d6), 0, .3, 0));
+      const lm = std(0x4a6b3c, { roughness: .8 });
+      for (let i = 0; i < 9; i++) { const s = mesh(new THREE.IcosahedronGeometry(.28 + rnd() * .15, 0), lm, (rnd() - .5) * .5, .9 + rnd() * 1.1, (rnd() - .5) * .5); g.add(s); }
+      g.position.set(x, 0, z); scene.add(g);
+    };
+    plant(-6.6, 4.6); plant(6.6, 4.6); plant(-6.8, -5.2); plant(6.8, -5.2);
+
+    // ---------- vitrine ----------
+    const VZ = -2.2;
+    scene.add(mesh(new THREE.BoxGeometry(8.4, .9, 1.25), std(0x6b1119, { roughness: .5 }), 0, .45, VZ));
+    scene.add(mesh(new THREE.BoxGeometry(8.5, .05, 1.3), std(0xf2e4cc, { roughness: .3 }), 0, .92, VZ));
+    scene.add(mesh(new THREE.BoxGeometry(8.4, .5, 1.1), new THREE.MeshStandardMaterial({ color: 0xcfe3ee, transparent: true, opacity: .1, roughness: 0, metalness: .3, depthWrite: false }), 0, 1.2, VZ));
+    scene.add(mesh(new THREE.BoxGeometry(8.4, .02, .02), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0, 1.45, VZ + .55));
+    const cool = new THREE.PointLight(0xfff6ee, .8, 4); cool.position.set(0, 1.4, VZ); scene.add(cool);
+    const trayM = std(0xd9dcde, { metalness: .5, roughness: .3 });
+
+    const pickables = [];
+    const labelSprite = text => {
+      const t = canvasTex(512, 128, (g, w, h) => {
+        g.font = '800 54px Manrope, sans-serif'; const tw = g.measureText(text).width + 60;
+        g.fillStyle = 'rgba(23,12,13,.85)'; const x = (w - tw) / 2; g.beginPath(); g.roundRect ? g.roundRect(x, 20, tw, 88, 44) : g.rect(x, 20, tw, 88); g.fill();
+        g.fillStyle = '#f2e4cc'; g.textAlign = 'center'; g.fillText(text, w / 2, 83);
+      });
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(.82, .2, 1); s.renderOrder = 5; return s;
+    };
+
+    const PRODUCTS = {
+      steyk: ["Steyk", "Grill, restoran menyusi va qimmatroq taomlar uchun."],
+      qovurga: ["Qovurg'a", "Qozon kabob, sho'rva va tandir uchun."],
+      qiyma: ["Qiyma", "Manti, somsa, kotlet va lag'mon uchun."],
+      lahm: ["Lahm go'sht", "Osh, qovurma va kundalik taomlar uchun."],
+      kubik: ["Shashlik go'shti", "Kabob va shashlik uchun tayyor bo'laklar."],
+      son: ["Son go'sht", "Dimlama, katta qozonlar va to'y oshlari uchun."],
+      tana: ["Yarim tana", "Ulgurji olish uchun: o'z oshxonangizda bo'laklaysiz."]
+    };
+
+    function product(id, builder, x, z = VZ, y = .95, withTray = true) {
+      const g = new THREE.Group(); g.position.set(x, y, z);
+      if (withTray) g.add(mesh(new THREE.BoxGeometry(.9, .03, .7), trayM, 0, .015, 0));
+      const body = builder(); body.userData.body = true; g.add(body);
+      const lb = labelSprite(PRODUCTS[id][0]); lb.position.set(0, withTray ? .62 : 2.0, 0); g.add(lb);
+      g.userData.id = id; scene.add(g); pickables.push(g); return g;
+    }
+
+    // steak
+    const steakShape = new THREE.Shape(); const SP = [[-1.55, .1], [-1.25, .82], [-.35, 1.1], [.55, .98], [1.32, .6], [1.6, -.15], [1.08, -.86], [.15, -1.05], [-.78, -.88], [-1.38, -.5]];
+    steakShape.moveTo(...SP[0]); steakShape.splineThru([...SP.slice(1), SP[0]].map(([a, b]) => new THREE.Vector2(a, b)));
+    const steakPts = steakShape.getPoints(80);
+    const steakTop = canvasTex(1024, 732, (g, w, h) => {
+      const X0 = -1.75, Y0 = -1.25, SW = 3.5, SH = 2.5;
+      const m = (x, y, k) => [((x * k) - X0) / SW * w, (Y0 + SH - y * k) / SH * h];
+      const path = k => { g.beginPath(); steakPts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...m(p.x, p.y, k))); g.closePath(); };
+      g.fillStyle = '#ead0ad'; g.fillRect(0, 0, w, h);
+      g.save(); path(.86); g.clip(); marble(g, w, h, 110, ['#93161f', '#5a0a12']); g.restore();
+    });
+    steakTop.repeat.set(1 / 3.5, 1 / 2.5); steakTop.offset.set(1.75 / 3.5, 1.25 / 2.5);
+    const makeSteak = () => {
+      const geo = new THREE.ExtrudeGeometry(steakShape, { depth: .2, bevelEnabled: true, bevelThickness: .08, bevelSize: .07, bevelSegments: 4, curveSegments: 48 });
+      const m = new THREE.Mesh(geo, [std(0xffffff, { map: steakTop, roughness: .4 }), std(0x5a0f15, { roughness: .6 })]);
+      m.rotation.x = -Math.PI / 2; m.scale.setScalar(.22); m.position.y = .06; return m;
+    };
+    const ribs = () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { g.add(mesh(new THREE.BoxGeometry(.12, .1, .5), meatMat, -.28 + i * .14, .08, 0)); const b = mesh(new THREE.CylinderGeometry(.025, .025, .14, 10), boneMat, -.28 + i * .14, .09, .31); b.rotation.x = Math.PI / 2; g.add(b); } return g; };
+    const bump = (geo, amp) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = 1 + amp * (Math.sin(x * 23) * Math.sin(y * 29) * Math.sin(z * 31) + .5 * Math.sin(x * 61 + z * 47)); p.setXYZ(i, x * k, y * k, z * k); } geo.computeVertexNormals(); return geo; };
+    const mince = () => { const m = mesh(bump(new THREE.SphereGeometry(.34, 48, 32), .06), std(0xffffff, { map: mincedTex, roughness: .8 }), 0, .03, 0); m.scale.y = .45; return m; };
+    const chunk = () => { const m = mesh(bump(new THREE.BoxGeometry(.55, .26, .42, 8, 6, 8), .04), meatMat, 0, .15, 0); m.rotation.y = .3; return m; };
+    const cubes = () => { const g = new THREE.Group(); for (let i = 0; i < 12; i++) { const c = mesh(new THREE.BoxGeometry(.11, .1, .11), meatMat, (rnd() - .5) * .6, .06 + (i > 8 ? .09 : 0), (rnd() - .5) * .42); c.rotation.set(rnd(), rnd() * 3, rnd()); g.add(c); } return g; };
+    const leg = () => {
+      const g = new THREE.Group();
+      const prof = [[0, -.32], [.12, -.3], [.2, -.2], [.22, -.05], [.19, .1], [.12, .22], [.06, .28], [0, .3]].map(([a, b]) => new THREE.Vector2(a, b));
+      const m = mesh(new THREE.LatheGeometry(prof, 40), meatMat); m.rotation.z = Math.PI / 2; m.position.y = .2; g.add(m);
+      const b = mesh(new THREE.CylinderGeometry(.04, .04, .22, 12), boneMat, .4, .2, 0); b.rotation.z = Math.PI / 2; g.add(b);
+      g.add(mesh(new THREE.SphereGeometry(.07, 16, 12), boneMat, .52, .2, 0)); return g;
+    };
+    [['steyk', makeSteak], ['qovurga', ribs], ['qiyma', mince], ['lahm', chunk], ['kubik', cubes], ['son', leg]].forEach(([id, f], i) => product(id, f, -3.4 + i * 1.36));
+
+    // hanging carcass quarters on the right wall
+    scene.add((() => { const r = mesh(new THREE.CylinderGeometry(.04, .04, 7, 12), std(0xb8bcc0, { metalness: .8, roughness: .25 }), 6.6, 3.7, 0); r.rotation.x = Math.PI / 2; return r; })());
+    const quarter = () => {
+      const g = new THREE.Group();
+      const prof = [[0, -1.05], [.26, -.98], [.46, -.7], [.52, -.3], [.46, .1], [.34, .42], [.22, .7], [.13, .92], [.06, 1.02], [0, 1.05]].map(([a, b]) => new THREE.Vector2(a, b));
+      const m = mesh(new THREE.LatheGeometry(prof, 48), std(0xffffff, { map: carcassTex, roughness: .5 })); m.scale.set(.95, 1, .5); m.rotation.y = rnd() * .6; g.add(m);
+      g.add(mesh(new THREE.CylinderGeometry(.012, .012, .5, 8), std(0xb8bcc0, { metalness: .8 }), 0, 1.22, 0));
+      const hook = mesh(new THREE.TorusGeometry(.08, .012, 8, 24, Math.PI * 1.4), std(0xb8bcc0, { metalness: .8 }), 0, 1.5, 0); g.add(hook); return g;
+    };
+    for (const z of [-2.2, 0, 2.2]) product('tana', quarter, 6.6, z, 2.15, false);
+    scene.add(mesh(new THREE.BoxGeometry(.05, H, D), std(0xe8e4de, { roughness: .2, metalness: .1 }), W / 2 - .03, H / 2, 0));
+
+    // order desk on the left
+    scene.add(mesh(new THREE.BoxGeometry(1.1, 1.05, 2.6), std(0x6b1119, { roughness: .5 }), -6.4, .52, .4));
+    scene.add(mesh(new THREE.BoxGeometry(1.2, .05, 2.7), std(0xf2e4cc, { roughness: .3 }), -6.4, 1.07, .4));
+    const orderTex = canvasTex(1200, 760, (g, w, h) => {
+      g.fillStyle = '#170c0d'; g.fillRect(0, 0, w, h); g.fillStyle = '#d6a54e'; g.fillRect(0, 0, w, 14);
+      g.fillStyle = '#f2e4cc'; g.font = '110px "DM Serif Display", Georgia, serif'; g.fillText('Buyurtma qabul', 70, 190); g.fillText('qilamiz', 70, 310);
+      g.font = '800 92px Manrope, sans-serif'; g.fillStyle = '#d6a54e'; g.fillText('+998 99 226 55 55', 70, 470);
+      g.font = '600 56px Manrope, sans-serif'; g.fillStyle = '#d8c6a8';
+      g.fillText('Telegram: @BullMeatt', 70, 580); g.fillText('20 kg dan chegirma · 200 kg dan yetkazish', 70, 680);
+    });
+    const ord = mesh(new THREE.PlaneGeometry(3.2, 2.03), new THREE.MeshBasicMaterial({ map: orderTex }), -W / 2 + .02, 2.6, .4); ord.rotation.y = Math.PI / 2; scene.add(ord);
+
+    // ---------- camera views ----------
+    const VIEWS = {
+      out: { p: [0, 2.3, 16.5], yaw: 0, pitch: -.06 },
+      kirish: { p: [0, 1.75, 4.2], pp: [0, 2, 5.6], yaw: 0, pitch: -.14, name: "Kirish" },
+      vitrina: { p: [0, 2.2, 2.4], pp: [0, 2.6, 5.2], yaw: 0, pitch: -.34, name: "Vitrina" },
+      tana: { p: [2.6, 1.9, .6], yaw: -1.4, pitch: -.04, name: "Osilgan go'sht" },
+      stol: { p: [-2.4, 1.7, .8], yaw: 1.45, pitch: -.04, name: "Buyurtma stoli" }
+    };
+    const cam = { p: new THREE.Vector3(...VIEWS.out.p), yaw: 0, pitch: VIEWS.out.pitch };
+    let tween = null, inside = false, current = 'out';
+    const go = (key, dur = 1.6) => {
+      const v = VIEWS[key]; current = key;
+      const pos = innerWidth < innerHeight && v.pp ? v.pp : v.p;
+      const port = innerWidth < innerHeight;
+      tween = { from: { p: cam.p.clone(), yaw: cam.yaw, pitch: cam.pitch }, to: { p: new THREE.Vector3(...pos), yaw: v.yaw, pitch: port && v.ppitch != null ? v.ppitch : v.pitch }, t: 0, dur: still ? .01 : dur };
+      document.querySelectorAll('.nav .btn').forEach(b => b.classList.toggle('on', b.dataset.v === key));
+      document.querySelectorAll('.chips .btn').forEach(b => b.classList.toggle('on', b.dataset.p === key.slice(2)));
+    };
+    for (const g of pickables) if (g.userData.id !== 'tana') VIEWS['p:' + g.userData.id] = { p: [g.position.x, 1.75, VZ + 1.55], pp: [g.position.x, 2.2, VZ + 1.7], yaw: 0, pitch: -.5, ppitch: -.95 };
+    VIEWS['p:tana'] = VIEWS.tana;
+    const focus = id => { go('p:' + id); openPanel(id); };
+    const chips = $('chips');
+    chips.innerHTML = Object.keys(PRODUCTS).map(id => `<button class="btn dark" data-p="${id}">${PRODUCTS[id][0]}</button>`).join('');
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) focus(b.dataset.p); });
+    const nav = $('nav');
+    nav.innerHTML = ['kirish', 'vitrina', 'tana', 'stol'].map(k => `<button class="btn dark" data-v="${k}">${VIEWS[k].name}</button>`).join('') + `<button class="btn dark" data-v="out">Tashqariga</button>`;
+    nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closePanel(); if (b.dataset.v === 'out') leave(); else go(b.dataset.v); });
+
+    $('enter').addEventListener('click', () => {
+      inside = true; $('intro').classList.add('hide'); nav.classList.remove('hide'); chips.classList.remove('hide'); $('hint').classList.remove('hide');
+      tween = null; go('kirish', 2.4);
+      setTimeout(() => $('hint').classList.add('hide'), 6000);
+    });
+    function leave() { inside = false; go('out', 2); nav.classList.add('hide'); chips.classList.add('hide'); $('hint').classList.add('hide'); setTimeout(() => $('intro').classList.remove('hide'), 900); }
+
+    // ---------- product panel ----------
+    let picked = null;
+    const kg = $('kg');
+    const syncNotes = () => { const v = +kg.value || 0; $('n20').classList.toggle('ok', v > 20); $('n200').classList.toggle('ok', v > 200); };
+    kg.addEventListener('input', syncNotes);
+    $('minus').onclick = () => { kg.value = Math.max(1, (+kg.value || 0) - 5); syncNotes(); };
+    $('plus').onclick = () => { kg.value = Math.min(5000, (+kg.value || 0) + 5); syncNotes(); };
+    $('copy').onclick = async () => {
+      const txt = `Salom! ${picked ? PRODUCTS[picked][0] : "Go'sht"}: ${kg.value} kg kerak. Bugungi narx va topshirish vaqtini aytsangiz.`;
+      try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Nusxalandi ✓'; } catch { $('copy').textContent = txt; }
+      setTimeout(() => { $('copy').textContent = 'Buyurtma matnini nusxalash'; }, 2600);
+    };
+    function openPanel(id) { picked = id; $('pname').textContent = PRODUCTS[id][0]; $('puse').textContent = PRODUCTS[id][1]; syncNotes(); $('panel').classList.remove('hide'); }
+    function closePanel() { picked = null; $('panel').classList.add('hide'); }
+    $('close').onclick = closePanel;
+    addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+    // ---------- input: drag to look, tap to pick ----------
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    let down = null, hover = null;
+    const pickAt = (x, y) => {
+      const r = box.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(pickables, true)[0];
+      let o = hit && hit.object; while (o && !o.userData.id) o = o.parent; return o || null;
+    };
+    box.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, moved: 0 }; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', e => {
+      if (down) {
+        const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved += Math.abs(dx) + Math.abs(dy); down.x = e.clientX; down.y = e.clientY;
+        if (inside && !tween) { cam.yaw += dx * .004; cam.pitch = Math.max(-.9, Math.min(.5, cam.pitch + dy * .003)); }
+      } else if (inside && matchMedia('(hover: hover)').matches) {
+        hover = pickAt(e.clientX, e.clientY); box.style.cursor = hover ? 'pointer' : '';
+      }
+    });
+    box.addEventListener('pointerup', e => {
+      if (down && down.moved < 8 && inside) { const o = pickAt(e.clientX, e.clientY); if (o) focus(o.userData.id); }
+      down = null;
+    });
+
+    // ---------- loop ----------
+    const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 72 : 55; camera.updateProjectionMatrix(); };
+    addEventListener('resize', size); size();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    const look = new THREE.Vector3();
+    let t0 = performance.now(), time = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(.05, (now - t0) / 1000); t0 = now; time += dt;
+      if (tween) {
+        tween.t += dt / tween.dur; const k = ease(Math.min(1, tween.t));
+        cam.p.lerpVectors(tween.from.p, tween.to.p, k);
+        cam.yaw = tween.from.yaw + (tween.to.yaw - tween.from.yaw) * k;
+        cam.pitch = tween.from.pitch + (tween.to.pitch - tween.from.pitch) * k;
+        if (tween.t >= 1) tween = null;
+      } else if (!inside && !still) {
+        cam.yaw = Math.sin(time * .25) * .05;
+      }
+      camera.position.copy(cam.p);
+      look.set(cam.p.x - Math.sin(cam.yaw) * Math.cos(cam.pitch), cam.p.y + Math.sin(cam.pitch), cam.p.z - Math.cos(cam.yaw) * Math.cos(cam.pitch));
+      camera.lookAt(look);
+      for (const g of pickables) {
+        const target = (g === hover || g.userData.id === picked) ? 1.08 : 1;
+        g.scale.setScalar(g.scale.x + (target - g.scale.x) * .15);
+        if (g.userData.id === 'tana' && !still) g.rotation.y = Math.sin(time * .6 + g.position.z) * .08;
+      }
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+    setTimeout(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); }, 300);
+    window.__bm = { go, openPanel, focus, enter: () => $('enter').click() };
+  }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

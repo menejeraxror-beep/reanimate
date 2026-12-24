@@ -1,0 +1,38 @@
+<html><head><meta charset=utf-8><style>
+@font-face{font-family:I;src:url(fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1122px;height:1402px;overflow:hidden;position:relative;background:#e8e5e0}
+.paper{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 35%,#f1efea,#dcd8d1)}
+.photo{position:absolute;inset:0;background:url(photo.png);-webkit-mask-image:linear-gradient(transparent 0,transparent 830px,#000 940px)}
+.glow{position:absolute;left:50%;top:560px;width:900px;height:700px;margin-left:-450px;background:radial-gradient(closest-side,rgba(160,20,28,.22),transparent)}
+.person{position:absolute;inset:0;width:1122px;height:1402px}
+.logo{position:absolute;left:50%;top:20px;width:250px;transform:translateX(-50%);filter:drop-shadow(0 2px 0 #4a0a0c) drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.h{position:absolute;left:0;right:0;text-align:center;font-family:'Inter Display',I;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-4px;line-height:.9}
+.d3{color:#1d1d1f;text-shadow:1px 1px 0 #3b3b3e,2px 2px 0 #36363a,3px 3px 0 #313134,4px 4px 0 #2b2b2e,5px 5px 0 #262628,6px 6px 0 #202022,7px 7px 0 #1a1a1b,8px 8px 0 #141415,9px 9px 0 #0f0f10,10px 10px 0 #0a0a0a,18px 26px 30px rgba(0,0,0,.35)}
+.l1{top:192px;font-size:178px}
+.l3{top:530px;font-size:168px}
+.band{position:absolute;left:90px;top:355px;width:950px;height:190px;transform:rotate(-6deg) skewX(-8deg);transform-origin:center}
+.band .face{position:absolute;inset:0;background:linear-gradient(180deg,#c21a22,#9a1017 60%,#7c0c12);border-radius:6px;box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.band .side{position:absolute;left:10px;right:-10px;top:14px;bottom:-16px;background:#4d070b;border-radius:6px;filter:blur(.3px)}
+.band .sh{position:absolute;left:30px;right:-30px;top:40px;bottom:-50px;background:rgba(0,0,0,.35);filter:blur(22px)}
+.l2{position:absolute;left:0;right:0;top:4px;text-align:center;font:italic 900 172px/1 'Inter Display',I;letter-spacing:-5px;color:#f3ebde;
+ text-shadow:1px 1px 0 #d9cdb9,2px 2px 0 #cbbda7,3px 3px 0 #bcad95,4px 4px 0 #ab9b82,5px 5px 0 #9b8a70,6px 6px 0 #6e1015,10px 14px 14px rgba(0,0,0,.35)}
+.badge{position:absolute;right:66px;top:820px;display:flex;align-items:center;gap:20px;padding:16px 26px 16px 16px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:60px;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.coin{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9343b,#8f0f15 70%);box-shadow:0 5px 0 #5a090d,0 10px 16px rgba(0,0,0,.3),inset 0 3px 4px rgba(255,255,255,.35);display:grid;place-items:center}
+.coin svg{width:46px}
+.bt{font:800 34px/1.05 I;color:#1d1d1f}
+.foot{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#f3ebde;font:500 26px I;letter-spacing:8px;display:flex;align-items:center;justify-content:center;gap:28px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.foot i{width:110px;height:2px;background:#f3ebde;opacity:.8}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div class=paper></div><div class=grain></div>
+<div class=glow></div>
+<img class=logo src=logo-red.png>
+<div class="h d3 l1">IMPORT</div>
+<div class=band><div class=sh></div><div class=side></div><div class=face></div><div class=l2>GO‘SHT</div></div>
+<div class="h d3 l3">HALOLMI?</div>
+<div class=photo></div>
+<img class=person src=person.png>
+<div class=badge><div class=coin><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class=bt>100%<br>HALOL</div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,rgba(8,8,8,.92) 55%)"></div><div class=foot><i></i>BULL MEAT — SIFAT VA HALOLLIK<i></i></div>
+</body></html>

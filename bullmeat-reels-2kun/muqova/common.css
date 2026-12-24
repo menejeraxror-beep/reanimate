@@ -1,0 +1,10 @@
+@font-face{font-family:A;src:url(fonts/Anton.ttf)}
+@font-face{font-family:I;src:url(fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:P;src:url(fonts/PlayfairDisplay-Italic.ttf);font-style:italic}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:I}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.person{position:absolute;left:50%;bottom:-260px;height:1820px;transform:translateX(-36%)}
+.logo{position:absolute;left:50%;bottom:70px;width:300px;transform:translateX(-50%)}
