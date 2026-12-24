@@ -8,8 +8,7 @@ O=[(10.85,1.0,"v","f178fb1a-IMG_2044.mp4",0.5),(11.85,0.85,"v","d215d7b3-IMG_186
    (35.8,1.4,"v","15c21060-IMG_1894.mp4",4.6)]
 fit="scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1"
 # cinematic warm grade: lift blacks slightly, teal shadows / warm highlights, filmic S-curve
-grade=("colorbalance=rs=-0.04:gs=0.0:bs=0.05:rm=0.03:bm=-0.02:rh=0.06:gh=0.02:bh=-0.05,"
-       "curves=master='0/0.03 0.25/0.21 0.5/0.5 0.75/0.79 1/0.97',eq=saturation=1.12:contrast=1.04")
+grade="null"  # no color grading: original colors kept
 inp=[];fc=[];cat=""
 for i,(f,a,b) in enumerate(A):
     inp+=["-i",U+f];d=b-a
@@ -26,4 +25,4 @@ for j,(t,d,k,f,s) in enumerate(O):
         fc.append(f"[{n}:v]scale=1440:2560:force_original_aspect_ratio=increase,crop=1440:2560,zoompan=z='1+0.06*on/{fr}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=720x1280:fps=60,setsar=1,{grade},setpts=PTS-STARTPTS+{t}/TB[o{j}]")
     fc.append(f"[{last}][o{j}]overlay=0:0:enable='between(t,{t},{t+d-0.001})':eof_action=pass[x{j}]");last=f"x{j}";n+=1
 fc.append(f"[{last}]tpad=stop_mode=clone:stop_duration=3.4,format=yuv420p[v]");fc.append("[aout]apad=pad_dur=3.4[a]")
-subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-r","60","-c:a","pcm_s16le","base.mov"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map","[v]","-map","[a]","-c:v","libx264","-crf","12","-preset","medium","-r","60","-c:a","pcm_s16le","base_raw.mov"],check=True)
